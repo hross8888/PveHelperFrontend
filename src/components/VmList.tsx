@@ -7,14 +7,9 @@ import { VMCard } from "./VMCard";
 import { VmCardSkeleton } from "./skeletons/VmCardSkeleton";
 import {useNativePullToRefresh} from "../hooks/useNativePullToRefresh.ts";
 
-interface VmListProps {
-  onSelect: (id: number) => void;
-  isActive: boolean;
-}
 
-export const VmList = observer(({ onSelect, isActive }: VmListProps) => {
+export const VmList = observer(({ isActive }: {isActive: boolean}) => {
   useEffect(() => {
-    // Асинхронная загрузка, не блокирующая UI
     if(vmStore.items.length === 0 && isActive && !vmStore.isLoading)
       vmStore.load();
   }, [isActive]);
@@ -40,7 +35,7 @@ export const VmList = observer(({ onSelect, isActive }: VmListProps) => {
           <VMCard
             key={vm.vmid}
             vm={vm}
-            onClick={() => onSelect(vm.vmid)}
+            onClick={() => vmStore.setSelectedVM(vm.vmid)}
           />
         ))
       )}

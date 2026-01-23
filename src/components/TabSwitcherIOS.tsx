@@ -23,14 +23,12 @@ const ScrollableContentStyle = {
 interface TabSwitcherProps {
   activeTab: number;
   setActiveTab: (value: number) => void;
-  onSelectVM: (id: number) => void;
   setSwiperInstance: (swiper: SwiperType) => void;
 }
 
 export const TabSwitcherIOS = observer(({
                                                activeTab,
                                                setActiveTab,
-                                               onSelectVM,
                                                setSwiperInstance,
                                              }: TabSwitcherProps) => {
 
@@ -49,6 +47,8 @@ export const TabSwitcherIOS = observer(({
 
   return (
     <Swiper
+      noSwiping={true}
+      noSwipingClass="noswipe"
       initialSlide={activeTab}
       onSwiper={setSwiperInstance}
       onSlideChange={swiper => setActiveTab(swiper.activeIndex)}
@@ -65,7 +65,7 @@ export const TabSwitcherIOS = observer(({
 
       <SwiperSlide>
         <Box sx={ScrollableContentStyle}>
-          {mountedTabs[1] && <VmList onSelect={onSelectVM} isActive={activeTab === 1} />}
+          {mountedTabs[1] && <VmList isActive={activeTab === 1} />}
         </Box>
       </SwiperSlide>
 

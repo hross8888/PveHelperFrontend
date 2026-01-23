@@ -4,7 +4,6 @@ import { miniApp, themeParams } from '@tma.js/sdk';
 import { useSignal } from '@tma.js/sdk-react';
 
 export function useTelegramTheme() {
-  // 1. Инициализация
   useEffect(() => {
     try {
       if (!miniApp.isMounted()) miniApp.mount();
@@ -14,7 +13,6 @@ export function useTelegramTheme() {
     }
   }, []);
 
-  // 2. Сигналы (ВСЕ переменные из твоего списка)
   const isDark = useSignal(miniApp.isDark);
 
   const bgColor = useSignal(themeParams.bgColor);
@@ -29,14 +27,12 @@ export function useTelegramTheme() {
   const sectionBgColor = useSignal(themeParams.sectionBgColor);
   const destructiveTextColor = useSignal(themeParams.destructiveTextColor);
 
-  // Новые (Bot API 7.0+)
   const sectionHeaderTextColor = useSignal(themeParams.sectionHeaderTextColor);
   const sectionSeparatorColor = useSignal(themeParams.sectionSeparatorColor);
   const subtitleTextColor = useSignal(themeParams.subtitleTextColor);
   const bottomBarBgColor = useSignal(themeParams.bottomBarBgColor);
 
   const theme = useMemo(() => {
-    // Дефолты (тоже оставил твои, добавил только для новых полей)
     const defaults = {
       bgColor: '#ffffff',
       secondaryBgColor: '#f5f5f5',
@@ -56,7 +52,6 @@ export function useTelegramTheme() {
       bottomBarBgColor: '#ffffff',
     };
 
-    // Собираем объект цветов
     const c = {
       bgColor: bgColor || defaults.bgColor,
       secondaryBgColor: secondaryBgColor || defaults.secondaryBgColor,
@@ -70,7 +65,6 @@ export function useTelegramTheme() {
       sectionBgColor: sectionBgColor || defaults.sectionBgColor,
       destructiveTextColor: destructiveTextColor || defaults.destructiveTextColor,
 
-      // Новые маппинги
       sectionHeaderTextColor: sectionHeaderTextColor || defaults.sectionHeaderTextColor,
       sectionSeparatorColor: sectionSeparatorColor || defaults.sectionSeparatorColor,
       subtitleTextColor: subtitleTextColor || defaults.subtitleTextColor,
@@ -93,7 +87,7 @@ export function useTelegramTheme() {
         },
         text: {
           primary: c.textColor,
-          secondary: c.hintColor, // Или c.subtitleTextColor, если захочешь
+          secondary: c.hintColor,
         },
         error: {
           main: c.destructiveTextColor,
@@ -104,7 +98,6 @@ export function useTelegramTheme() {
         info: {
           main: c.buttonColor,
         },
-        // Используем цвет разделителя из SDK
         divider: isDark ? 'rgba(255, 255, 255, 0.12)' : c.sectionSeparatorColor,
       },
       typography: {
@@ -173,7 +166,7 @@ export function useTelegramTheme() {
         MuiCard: {
           styleOverrides: {
             root: {
-              backgroundColor: c.sectionBgColor, // Твой оригинальный цвет без lighten
+              backgroundColor: c.sectionBgColor,
               borderRadius: 12,
             },
           },
@@ -244,8 +237,7 @@ export function useTelegramTheme() {
             },
           },
         },
-        // Единственное, что я поменял в компонентах - это добавил цвета в TextField, как ты просил сообщением ранее.
-        // Остальное как в оригинале.
+
         MuiTextField: {
           defaultProps: {
             variant: 'outlined',
@@ -254,7 +246,7 @@ export function useTelegramTheme() {
             root: {
               '& .MuiOutlinedInput-root': {
                 borderRadius: 10,
-                backgroundColor: c.bgColor, // Чтобы поле не сливалось
+                backgroundColor: c.bgColor,
                 '& fieldset': {
                   borderColor: c.hintColor,
                 },

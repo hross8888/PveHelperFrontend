@@ -15,7 +15,7 @@ export function useNativePullToRefresh(
   const touchStart = useRef(0);
 
   useEffect(() => {
-    if (!enabled) return; // <-- ВОТ ТАК МОЖНО
+    if (!enabled) return;
 
     const container = scrollRef.current;
     if (!container) return;

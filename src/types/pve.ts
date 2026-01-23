@@ -20,17 +20,16 @@ export interface VMInfo {
 
 
 export interface VmCombinedDTO {
-  // Идентификаторы
   node: string;
   vmid: number;
   name: string | null;
   type: 'qemu' | 'lxc';
   status: string; // 'running' | 'stopped'
 
-  // Готовые строки для отображения (текст)
-  cpuUsagePercent: string; // пример: "15.5%"
-  ramUsageStr: string;     // пример: "2 GiB / 4 GiB"
-  diskUsageStr: string;    // пример: "10 GiB / 32 GiB"
+  // Готовые строки для отображения
+  cpuUsagePercent: string; // "15.5%"
+  ramUsageStr: string;     // "2 GiB / 4 GiB"
+  diskUsageStr: string;    // "10 GiB / 32 GiB"
 
   // Числа для прогресс-баров (0-100)
   cpuPercentInt: number;
@@ -45,20 +44,22 @@ export interface VmCombinedDTO {
   username: string | null;
 }
 
+export interface VmsAndTemplatesDTO {
+  vms: VmCombinedDTO[];
+  templates: VMInfo[];
+}
 export interface NodeDTO {
   node: string;
   status: string; // 'online' | 'offline'
   uptime: number;
 
-  // Готовые вычисления с бэка
-  cpuUsage: number;       // Число 45 (это %)
-  ramUsage: number;       // Число 60 (это %)
+  cpuUsage: number;
+  ramUsage: number;
   diskUsage: number;
-  vmCount: number;        // Число
-  containerCount: number; // Число
-  templateCount: number; // Число
+  vmCount: number;
+  containerCount: number;
+  templateCount: number;
 
-  // Сырые данные
   maxCpu: number;
   maxMem: number;
   maxDisk: number;

@@ -1,16 +1,10 @@
 import { useState } from 'react';
 import { Box, Card, CardContent, Typography, Button, Chip, Alert, CircularProgress } from '@mui/material';
 import { Download, Check } from '@mui/icons-material';
-
-interface VM {
-  id: number;
-  name: string;
-  type: 'vm' | 'lxc';
-  status: 'running' | 'stopped';
-}
+import type {VmCombinedDTO} from "../types/pve.ts";
 
 interface SoftwareInstallProps {
-  vm: VM;
+  vm: VmCombinedDTO;
 }
 
 interface Software {
@@ -36,9 +30,9 @@ export function SoftwareInstall({ vm }: SoftwareInstallProps) {
 
   const handleInstall = (softwareId: string) => {
     setInstalling(softwareId);
-    
+
     setTimeout(() => {
-      setSoftware(prev => prev.map(s => 
+      setSoftware(prev => prev.map(s =>
         s.id === softwareId ? { ...s, installed: true } : s
       ));
       setInstalling(null);
@@ -48,7 +42,7 @@ export function SoftwareInstall({ vm }: SoftwareInstallProps) {
 
   const handleUninstall = (softwareId: string) => {
     if (confirm('Вы уверены, что хотите удалить это ПО?')) {
-      setSoftware(prev => prev.map(s => 
+      setSoftware(prev => prev.map(s =>
         s.id === softwareId ? { ...s, installed: false } : s
       ));
       alert(`${software.find(s => s.id === softwareId)?.name} удалён`);
@@ -79,10 +73,10 @@ export function SoftwareInstall({ vm }: SoftwareInstallProps) {
                     {sw.name}
                   </Typography>
                   {sw.installed && (
-                    <Chip 
-                      label="Установлено" 
-                      size="small" 
-                      color="success" 
+                    <Chip
+                      label="Установлено"
+                      size="small"
+                      color="success"
                       variant="outlined"
                       icon={<Check />}
                     />

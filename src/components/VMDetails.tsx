@@ -8,19 +8,10 @@ import { NginxEditor } from './NginxEditor';
 import { SoftwareInstall } from './SoftwareInstall';
 import {useBackButton} from "../hooks/useTelegramButtons.ts";
 import {useTelegramTheme} from "../hooks/useTelegramTheme.ts";
-
-interface VM {
-  id: number;
-  name: string;
-  type: 'vm' | 'lxc';
-  status: 'running' | 'stopped';
-  cpu: number;
-  memory: number;
-  maxMemory: number;
-}
+import type {VmCombinedDTO} from "../types/pve.ts";
 
 interface VMDetailsProps {
-  vm: VM;
+  vm: VmCombinedDTO;
   onBack: () => void;
 }
 
@@ -52,7 +43,7 @@ export function VMDetails({ vm, onBack }: VMDetailsProps) {
                 {vm.name}
               </Typography>
               <Typography variant="caption" color="text.secondary">
-                ID: {vm.id} • {vm.type === 'vm' ? 'QEMU VM' : 'LXC Container'}
+                ID: {vm.vmid} • {vm.type === 'qemu' ? 'QEMU VM' : 'LXC Container'}
               </Typography>
             </Box>
             <Box
@@ -103,11 +94,15 @@ export function VMDetails({ vm, onBack }: VMDetailsProps) {
                     <Box sx={{ mt: 2, pt: 2, borderTop: 1, borderColor: 'divider' }}>
                       <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
                         <Typography variant="body2" color="text.secondary">CPU</Typography>
-                        <Typography variant="body2">{vm.cpu}%</Typography>
+                        <Typography variant="body2">{vm.cpuUsagePercent}</Typography>
                       </Box>
                       <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
                         <Typography variant="body2" color="text.secondary">Память</Typography>
-                        <Typography variant="body2">{vm.memory} / {vm.maxMemory} MB</Typography>
+                        <Typography variant="body2">{vm.ramUsageStr}</Typography>
+                      </Box>
+                      <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+                        <Typography variant="body2" color="text.secondary">Диск</Typography>
+                        <Typography variant="body2">{vm.diskUsageStr}</Typography>
                       </Box>
                     </Box>
                   )}

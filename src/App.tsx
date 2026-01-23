@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { observer } from "mobx-react-lite";
 import { ThemeProvider } from "@mui/material/styles";
 import { CssBaseline, Box, AppBar, Tabs, Tab } from "@mui/material";
@@ -34,20 +34,14 @@ try {
 
 const App = observer(() => {
   const [activeTab, setActiveTab] = useState(0);
-  const [selectedVMId, setSelectedVMId] = useState<number | null>(null);
   const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null);
 
   const theme = useTelegramTheme();
   const isReady = useSignal(themeParams.isMounted);
 
-  const selectedVMData = useMemo(
-    () => vmStore.items.find((vm) => vm.vmid === selectedVMId) ?? null,
-    [selectedVMId]
-  );
 
-  const handleSelectVM = useCallback((id: number) => {
-    setSelectedVMId(id);
-  }, []);
+  const selectedVM = vmStore.selectedVM;
+
 
   const handleTabChange = useCallback(
     (value: number) => {
@@ -75,7 +69,7 @@ const App = observer(() => {
           overflow: "hidden",
 
           // Скрываем основной интерфейс, когда активен VMDetails
-          visibility: selectedVMData ? 'hidden' : 'visible',
+          visibility: selectedVM ? 'hidden' : 'visible',
           position: 'absolute',
           inset: 0,
           zIndex: 1,
@@ -105,13 +99,11 @@ const App = observer(() => {
             <TabSwitcherIOS
               activeTab={activeTab}
               setActiveTab={setActiveTab}
-              onSelectVM={handleSelectVM}
               setSwiperInstance={setSwiperInstance}
             />
           ) : (
             <TabSwitcherOther
               activeTab={activeTab}
-              onSelectVM={handleSelectVM}
             />
           )}
 
@@ -119,7 +111,7 @@ const App = observer(() => {
       </Box>
 
       {/* экран деталей  */}
-      {selectedVMData && (
+      {selectedVM && (
         <Box
           sx={{
             position: 'absolute',
@@ -128,7 +120,7 @@ const App = observer(() => {
             bgcolor: 'background.default'
           }}
         >
-          <VMDetails vm={selectedVMData} onBack={() => setSelectedVMId(null)} />
+          <VMDetails vm={selectedVM} onBack={() => vmStore.setSelectedVM(null)} />
         </Box>
       )}
     </ThemeProvider>

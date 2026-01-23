@@ -1,4 +1,3 @@
-import { observer } from "mobx-react-lite";
 import { Box } from "@mui/material";
 
 import { NodeList } from "./NodeList";
@@ -14,15 +13,9 @@ const ScrollableContentStyle = {
   pb: 4
 };
 
-interface TabSwitcherProps {
-  activeTab: number;
-  onSelectVM: (id: number) => void;
-}
-
-export const TabSwitcherOther = observer(({
+export const TabSwitcherOther = ({
                                                  activeTab,
-                                                 onSelectVM,
-                                               }: TabSwitcherProps) => {
+                                               }: {activeTab: number}) => {
 
   // В этой версии все компоненты монтируются сразу, чтобы избежать задержек.
   return (
@@ -42,7 +35,7 @@ export const TabSwitcherOther = observer(({
           display: activeTab === 1 ? "block" : "none"
         }}
       >
-        <VmList onSelect={onSelectVM} isActive={true} />
+        <VmList isActive={true} />
       </Box>
 
       <Box
@@ -55,4 +48,4 @@ export const TabSwitcherOther = observer(({
       </Box>
     </>
   );
-});
+};

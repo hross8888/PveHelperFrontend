@@ -2,7 +2,7 @@ import { Card, CardContent, Box, Typography, LinearProgress, Chip } from '@mui/m
 import { Computer, MemoryOutlined, Storage, FolderOpen, Dns, Description } from '@mui/icons-material';
 import type { NodeDTO } from "../types/pve";
 
-// Хелпер для перевода байт в ГБ (для отображения максимума)
+// для перевода байт в ГБ (для отображения максимума)
 const toGB = (bytes: number) => Math.round(bytes / (1024 ** 3));
 
 interface NodeCardProps {

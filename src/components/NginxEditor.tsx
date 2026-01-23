@@ -2,16 +2,11 @@ import { useState } from 'react';
 import { Box, Card, CardContent, TextField, Button, IconButton, Alert } from '@mui/material';
 import { Save, Refresh } from '@mui/icons-material';
 import {useTelegramTheme} from "../hooks/useTelegramTheme.ts";
+import type {VmCombinedDTO} from "../types/pve.ts";
 
-interface VM {
-  id: number;
-  name: string;
-  type: 'vm' | 'lxc';
-  status: 'running' | 'stopped';
-}
 
 interface NginxEditorProps {
-  vm: VM;
+  vm: VmCombinedDTO;
 }
 
 export function NginxEditor({ vm }: NginxEditorProps) {

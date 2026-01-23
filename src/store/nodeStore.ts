@@ -17,7 +17,6 @@ class NodeStore {
     this.error = null;
 
     try {
-      // Реальный запрос к твоему FastAPI
       const { data } = await api.get<NodeDTO[]>("/proxmox/nodes");
 
       runInAction(() => {

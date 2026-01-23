@@ -1,5 +1,6 @@
 import { FormControl, InputLabel, Select, MenuItem } from "@mui/material";
 import { memo } from "react";
+import api from "../../../api/axios.ts";
 
 type Props = {
   value: string;
@@ -16,6 +17,10 @@ const osOptions = [
 ];
 
 export const ServerOSSelector = memo(function ServerOSSelector({ value, onChange }: Props) {
+
+  const fetchTemplates = async () => {
+    const response = await api.get()
+  }
   return (
     <FormControl fullWidth>
       <InputLabel>Операционная система</InputLabel>

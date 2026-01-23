@@ -10,6 +10,7 @@ import { ServerMemorySlider } from "./fields/ServerMemorySlider";
 import { ServerDiskSlider } from "./fields/ServerDiskSlider";
 import { ServerAutostartSwitch } from "./fields/ServerAutostartSwitch";
 import { ServerSoftwareList } from "./fields/ServerSoftwareList";
+import {createServerRequest} from "../../api/vms.ts";
 
 type CreateServerProps = {
   isActive: boolean;
@@ -19,8 +20,8 @@ export function CreateServer({ isActive }: CreateServerProps) {
   const [name, setName] = useState("");
   const [os, setOS] = useState("ubuntu-22.04");
   const [cores, setCores] = useState(2);
-  const [memory, setMemory] = useState(2048);
-  const [disk, setDisk] = useState(20);
+  const [memoryGb, setMemoryGb] = useState(2048);
+  const [diskGb, setDiskGb] = useState(20);
   const [autostart, setAutostart] = useState(false);
   const [software, setSoftware] = useState<string[]>([]);
 
@@ -36,16 +37,27 @@ export function CreateServer({ isActive }: CreateServerProps) {
     }
   );
 
-  const handleCreate = () => {
-    alert(JSON.stringify({
-      name,
-      os,
-      cores,
-      memory,
-      disk,
-      autostart,
-      software
-    }, null, 2));
+  const handleCreate = async () => {
+    try {
+      const payload = {
+        name,
+        os,
+        cores,
+        memoryGb,
+        diskGb,
+        autostart,
+        software,
+      };
+
+      const result = await createServerRequest(payload);
+
+      alert("Сервер создаётся!");
+      console.log(result);
+
+    } catch (err: any) {
+      console.error(err);
+      alert("Ошибка: " + (err.response?.data?.detail || err.message));
+    }
   };
 
   return (
@@ -70,13 +82,13 @@ export function CreateServer({ isActive }: CreateServerProps) {
 
       <Card elevation={0} sx={{ border: 1, borderColor: "divider" }}>
         <CardContent>
-          <ServerMemorySlider value={memory} onChange={setMemory} />
+          <ServerMemorySlider value={memoryGb} onChange={setMemoryGb} />
         </CardContent>
       </Card>
 
       <Card elevation={0} sx={{ border: 1, borderColor: "divider" }}>
         <CardContent>
-          <ServerDiskSlider value={disk} onChange={setDisk} />
+          <ServerDiskSlider value={diskGb} onChange={setDiskGb} />
         </CardContent>
       </Card>
 

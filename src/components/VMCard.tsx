@@ -59,6 +59,9 @@ export function VMCard({ vm, onClick }: VMCardProps) {
             {/* CPU */}
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
               <Computer sx={{ fontSize: 16, color: 'text.secondary' }} />
+              <Typography variant="caption">
+                CPU
+              </Typography>
               <Box sx={{ flex: 1 }}>
                 <LinearProgress
                   variant="determinate"
@@ -75,6 +78,9 @@ export function VMCard({ vm, onClick }: VMCardProps) {
             {/* RAM */}
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
               <MemoryOutlined sx={{ fontSize: 16, color: 'text.secondary' }} />
+              <Typography variant="caption">
+                RAM
+              </Typography>
               <Box sx={{ flex: 1 }}>
                 <LinearProgress
                   variant="determinate"
@@ -84,9 +90,10 @@ export function VMCard({ vm, onClick }: VMCardProps) {
                 />
               </Box>
               <Typography variant="caption" color="text.secondary" sx={{ whiteSpace: 'nowrap', ml: 1 }}>
-                {vm.ramUsageStr} =
+                {vm.ramUsageStr}
               </Typography>
             </Box>
+
           </Box>
         ) : (
           <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>

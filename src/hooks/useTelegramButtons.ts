@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { mainButton, backButton } from '@tma.js/sdk';
 
-// Описываем интерфейс, чтобы работал автокомплит
 type MainButtonProps = {
   text?: string;
   bgColor?: string;
@@ -32,7 +31,6 @@ export function useMainButton(
     return () => {
       mainButton.hide();
     };
-    // JSON.stringify нужен, чтобы передавать объект params литералом {{...}}
   }, [JSON.stringify(params)]);
 
   useEffect(() => {
